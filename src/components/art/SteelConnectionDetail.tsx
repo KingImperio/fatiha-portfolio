@@ -143,26 +143,26 @@ export function SteelConnectionDetail({ className }: SteelConnectionDetailProps)
         {/* Section variable labels inside the shape */}
         <text
           x="252"
-          y="110"
+          y="111"
+          textAnchor="middle"
+          fill="var(--paper)"
+          fontFamily="Georgia, 'Times New Roman', serif"
+          fontStyle="italic"
+          fontSize="15"
+        >
+          t<tspan dy="3.5" fontSize="10">f</tspan>
+        </text>
+        <text
+          x="186"
+          y="212"
           textAnchor="middle"
           fill="var(--paper)"
           fontFamily="Georgia, 'Times New Roman', serif"
           fontStyle="italic"
           fontSize="14"
-        >
-          t_f
-        </text>
-        <text
-          x="186"
-          y="216"
-          textAnchor="middle"
-          fill="var(--paper)"
-          fontFamily="Georgia, 'Times New Roman', serif"
-          fontStyle="italic"
-          fontSize="13"
           transform="rotate(-90 186 216)"
         >
-          t_w
+          t<tspan dy="3" fontSize="10">w</tspan>
         </text>
 
         {/* Dimension b — width */}
@@ -208,9 +208,9 @@ export function SteelConnectionDetail({ className }: SteelConnectionDetailProps)
 
         {/* Weld callout */}
         <g>
-          <circle cx="199" cy="307" r="3.2" fill="var(--zest)" stroke="currentColor" strokeWidth="1" />
+          <circle cx="213" cy="310" r="3" fill="var(--zest)" />
           <polyline
-            points="199,307 334,366 548,366"
+            points="213,310 334,366 548,366"
             fill="none"
             stroke="currentColor"
             strokeWidth="1"
