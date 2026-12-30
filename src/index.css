@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-signal: var(--signal);
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-display: "Archivo", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 3px;
+
+  /* Paper world (default) */
+  --paper: #f1f0eb;
+  --ink: #12140f;
+  --background: #f1f0eb;
+  --foreground: #12140f;
+  --card: #e9e7e0;
+  --card-foreground: #12140f;
+  --popover: #f1f0eb;
+  --popover-foreground: #12140f;
+  --primary: #1a1c16;
+  --primary-foreground: #f1f0eb;
+  --secondary: #e2e0d8;
+  --secondary-foreground: #12140f;
+  --muted: #e2e0d8;
+  --muted-foreground: #5f5e56;
+  --accent: #e4e2d9;
+  --accent-foreground: #12140f;
+  --destructive: #b42318;
+  --border: #cdcbc1;
+  --input: #cdcbc1;
+  --ring: #c2410c;
+  --signal: #c2410c;
+}
+
+/* Inverted world — apply to dark panels */
+.inverted {
+  --background: #12140f;
+  --foreground: #eeece5;
+  --card: #1b1e17;
+  --card-foreground: #eeece5;
+  --popover: #1b1e17;
+  --popover-foreground: #eeece5;
+  --primary: #eeece5;
+  --primary-foreground: #12140f;
+  --secondary: #22261d;
+  --secondary-foreground: #eeece5;
+  --muted: #22261d;
+  --muted-foreground: #a3a197;
+  --accent: #262b20;
+  --accent-foreground: #eeece5;
+  --border: #2f3329;
+  --input: #2f3329;
+  --ring: #ff6a2b;
+  --signal: #ff6a2b;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    font-feature-settings: "tnum" 0;
+  }
+  ::selection {
+    background: var(--signal);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Typographic utilities ---------- */
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.sheet-rule {
+  height: 1px;
+  width: 100%;
+  background: var(--border);
+}
+
+/* thin vertical ruler ticks used as page furniture */
+.ruler-ticks {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    currentColor 0px,
+    currentColor 1px,
+    transparent 1px,
+    transparent 12px
+  );
+}
+
+/* Herringbone-free subtle drafting grid for paper details */
+.paper-grain {
+  background-image:
+    linear-gradient(to right, rgba(18, 20, 15, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 20, 15, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ---------- Motion (ReactBits-style, restrained) ---------- */
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-rise { animation: rise-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-marquee { animation: marquee-scroll 38s linear infinite; }
+
+.underline-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.25s ease;
+}
+.underline-link:hover,
+.underline-link:focus-visible {
+  background-size: 100% 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
