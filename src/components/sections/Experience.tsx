@@ -1,4 +1,5 @@
 import { Reveal, RevealLines } from '@/components/reactbits'
+import { InspectionSequence } from '@/components/art/InspectionSequence'
 import { experience } from '@/data/portfolio'
 
 export function Experience() {
@@ -23,7 +24,11 @@ export function Experience() {
           </div>
         </div>
 
-        <div className="mt-14 md:mt-20 md:pl-[calc(25%+1.5rem)]">
+        <Reveal delay={0.1}>
+          <InspectionSequence />
+        </Reveal>
+
+        <div className="mt-10 md:mt-14 md:pl-[calc(25%+1.5rem)]">
           {experience.map((job, i) => (
             <Reveal key={job.role} delay={i === 0 ? 0 : 0.05}>
               <article className="grid gap-x-6 gap-y-5 border-t border-border py-10 md:grid-cols-12 md:py-12">

@@ -22,6 +22,8 @@
   --color-ink: var(--ink);
   --color-paper: var(--paper);
   --color-signal: var(--signal);
+  --color-zest: var(--zest);
+  --color-on-signal: var(--on-signal);
   --radius-sm: 2px;
   --radius-md: 3px;
   --radius-lg: 4px;
@@ -56,6 +58,9 @@
   --input: #cdcbc1;
   --ring: #c2410c;
   --signal: #c2410c;
+  --on-signal: #ffffff;
+  /* brighter Fanta-orange used only for graphics and small accents */
+  --zest: #f26a0a;
 }
 
 /* Inverted world — apply to dark panels */
@@ -78,6 +83,8 @@
   --input: #2f3329;
   --ring: #ff6a2b;
   --signal: #ff6a2b;
+  --on-signal: #12140f;
+  --zest: #ff7a1a;
 }
 
 @layer base {
@@ -96,8 +103,8 @@
     font-feature-settings: "tnum" 0;
   }
   ::selection {
-    background: var(--signal);
-    color: #fff;
+    background: var(--zest);
+    color: var(--ink);
   }
   :focus-visible {
     outline: 2px solid var(--signal);

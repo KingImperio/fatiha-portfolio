@@ -1,5 +1,6 @@
 import { ArrowDownRight } from 'lucide-react'
 import { RevealLines, Reveal } from '@/components/reactbits'
+import { SteelConnectionDetail } from '@/components/art/SteelConnectionDetail'
 import { profile } from '@/data/portfolio'
 
 const titleBlock = [
@@ -28,8 +29,8 @@ export function Hero() {
           <span className="label text-muted-foreground">6.60° N, 3.51° E</span>
         </div>
 
-        {/* Name */}
-        <div className="flex flex-1 flex-col justify-center py-10 md:py-14">
+        {/* Name + positioning + field drawing */}
+        <div className="flex flex-1 flex-col justify-center py-10 md:py-12">
           <h1
             id="hero-name"
             className="font-display font-extrabold uppercase leading-[0.86] tracking-[-0.045em] text-[clamp(2.5rem,11.2vw,11rem)] [font-stretch:94%]"
@@ -37,21 +38,30 @@ export function Hero() {
             <RevealLines lines={['Fatiha', 'Abdurrazzaq']} delay={0.05} />
           </h1>
 
-          <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-12 md:items-end">
-            <p className="md:col-span-7 font-display text-[clamp(1.3rem,2.5vw,2.2rem)] font-semibold uppercase leading-[1.08] tracking-[-0.025em]">
-              Civil engineer <span className="text-muted-foreground">/</span> QC &amp; weld inspection
-            </p>
-            <Reveal className="md:col-span-4 md:col-start-9" delay={0.35}>
-              <p className="max-w-[36ch] text-[15px] leading-relaxed text-muted-foreground">
-                {profile.shortSummary} Working to AWS D1.1, ASME and WPS on structural steel.
+          <div className="mt-10 grid gap-x-8 gap-y-10 md:mt-12 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-7">
+              <p className="font-display text-[clamp(1.3rem,2.5vw,2.2rem)] font-semibold uppercase leading-[1.08] tracking-[-0.025em]">
+                Civil engineer <span className="text-muted-foreground">/</span> QC &amp; weld inspection
               </p>
-              <a
-                href="#profile"
-                className="label mt-5 inline-flex items-center gap-2 text-foreground underline-offset-4 hover:underline"
-              >
-                Read the profile
-                <ArrowDownRight className="size-3.5 text-signal" aria-hidden="true" />
-              </a>
+              <Reveal delay={0.25}>
+                <p className="mt-5 max-w-[48ch] text-[15px] leading-relaxed text-muted-foreground">
+                  {profile.shortSummary} Working to AWS D1.1, ASME and WPS on structural steel.
+                </p>
+                <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+                  <a
+                    href="#profile"
+                    className="label inline-flex items-center gap-2 text-foreground underline-offset-4 hover:underline"
+                  >
+                    Read the profile
+                    <ArrowDownRight className="size-3.5 text-signal" aria-hidden="true" />
+                  </a>
+                  <span className="label text-muted-foreground">Also known as Fatiha Agbalaya</span>
+                </div>
+              </Reveal>
+            </div>
+
+            <Reveal className="w-full md:col-span-5 md:ml-auto md:max-w-[470px]" delay={0.35}>
+              <SteelConnectionDetail />
             </Reveal>
           </div>
         </div>

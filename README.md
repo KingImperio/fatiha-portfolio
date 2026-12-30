@@ -8,10 +8,15 @@ Built with React 19, TypeScript, Vite, Tailwind CSS v4, shadcn/ui and ReactBits-
 
 Not a dark glow-and-gradient template. The site is set as an engineering drawing / inspection dossier:
 
-- **Palette**: drafting paper `#f1f0eb`, ink `#12140f`, one signal orange `#c2410c` / `#ff6a2b` (dark panels). Alternate paper and inverted ink sections for hard-edged rhythm.
+- **Palette**: drafting paper `#f1f0eb`, ink `#12140f`, signal orange `#c2410c` on paper / `#ff6a2b` on dark, plus a brighter zest orange `#f26a0a` for the survey disc, weld highlights and logo bar.
 - **Type**: Archivo (variable width/weight) for display and body, IBM Plex Mono for labels, codes and data.
 - **Structure**: hairline rules, a drawing title block under the name, memo-style section labels (`01 — Profile`), spec-sheet tables instead of card grids.
-- **Motion**: restrained — clipped-line word reveals, fade-and-lift blocks, scroll progress hairline, one magnetic button. Reduced-motion respected.
+- **Field visuals** (hand-built SVG, no stock art):
+  - `SteelConnectionDetail` in the hero — built-up I-section cross-section with fillet-weld callouts and an orange survey disc.
+  - `InspectionSequence` in Experience — the drawing-to-load-out flow with technical icons (drawing check, caliper, fillet weld, UT probe, records).
+  - `public/og-image.png` — 1200×630 link-preview card that echoes the hero.
+- **Motion**: restrained — clipped-line word reveals, fade-and-lift blocks, scroll progress hairline, one magnetic button. Reduced-motion respected (including `MotionConfig reducedMotion="user"`).
+- **Accessibility & SEO**: skip link, active-section navigation, keyboard-closable mobile menu, real heading text for screen readers, Open Graph / Twitter meta, canonical URL, JSON-LD and sitemap.
 - **No**: aurora glow, gradient text, spotlight cards, pill badges, decrypted eyebrows, marquee tickers.
 
 ## Content source

@@ -3,6 +3,7 @@ import { profile } from '@/data/portfolio'
 
 const specs = [
   { label: 'Qualification', value: 'B.Eng. Civil Engineering, Second Class Upper (2024)' },
+  { label: 'Also known as', value: 'Fatiha Agbalaya' },
   { label: 'Focus', value: 'Structural steel QA/QC, weld & NDT inspection' },
   { label: 'Environments', value: 'EPC / EPCIM project environments' },
   { label: 'Looking for', value: 'Entry-level engineering role, oil & gas focused' },

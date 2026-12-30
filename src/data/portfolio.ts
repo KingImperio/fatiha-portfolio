@@ -16,11 +16,11 @@ export const profile = {
   email: 'fatihaabdrazzaq@gmail.com',
   cv: `${import.meta.env.BASE_URL}fatiha-abdurrazzaq-cv.pdf`,
   summary:
-    'Civil Engineering graduate with hands-on experience in site supervision, construction project execution, and quality/weld inspection on structural steel works, including compliance verification against engineering drawings, WPS, AWS D1.1, and ASME standards. Comfortable working within EPC/EPCIM-style project environments involving fabrication, inspection and documentation. Seeking to join CFI Services’ Entry-Level Programme to develop as an engineer within a structured, mentorship-driven, oil & gas-focused environment.',
+    'Civil Engineering graduate with hands-on experience in site supervision, construction project execution, and quality/weld inspection on structural steel works, including compliance verification against engineering drawings, WPS, AWS D1.1, and ASME standards. Comfortable working within EPC/EPCIM-style project environments involving fabrication, inspection and documentation. Seeking an entry-level engineering role in a structured, mentorship-driven, oil & gas-focused environment.',
   shortSummary:
     'Civil Engineering graduate specialising in site supervision, structural steel quality and weld inspection.',
   stats: [
-    { value: '2+ yrs', label: 'Field experience' },
+    { value: '03', label: 'Field & site roles' },
     { value: 'AWS D1.1', label: 'Weld standard' },
     { value: 'ASME', label: 'Code compliance' },
     { value: 'IWCF', label: 'Well control trained' },
@@ -173,3 +173,43 @@ export const certifications = [
 ];
 
 export const standards = ['AWS D1.1', 'ASME', 'WPS', 'MPI', 'UT', 'IWCF', 'EPC / EPCIM', 'MS Office'];
+
+export type InspectionIcon = 'drawing' | 'measure' | 'weld' | 'ndt' | 'records';
+
+export const inspectionSequence: {
+  code: string;
+  title: string;
+  detail: string;
+  icon: InspectionIcon;
+}[] = [
+  {
+    code: 'S-01',
+    title: 'Drawing check',
+    detail: 'Verify dimensions, fit-up and joint preparation against engineering drawings.',
+    icon: 'drawing',
+  },
+  {
+    code: 'S-02',
+    title: 'Visual & dimensional',
+    detail: 'Daily dimensional inspection and visual testing of structural steel components.',
+    icon: 'measure',
+  },
+  {
+    code: 'S-03',
+    title: 'WPS compliance',
+    detail: 'Confirm welders execute welds in accordance with the Weld Procedure Specification.',
+    icon: 'weld',
+  },
+  {
+    code: 'S-04',
+    title: 'NDT support',
+    detail: 'Assist Lead Inspectors with Magnetic Particle and Ultrasonic Testing.',
+    icon: 'ndt',
+  },
+  {
+    code: 'S-05',
+    title: 'Load-out records',
+    detail: 'Prepare load-out documents so components are delivered without mix-up.',
+    icon: 'records',
+  },
+];

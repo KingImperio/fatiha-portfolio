@@ -150,27 +150,27 @@ export function BlurText({
   const words = text.split(/\s+/).filter((word) => word.length > 0);
 
   return (
-    <span aria-label={text} className={cn('inline-block', className)}>
+    <span className={cn('inline-block', className)}>
       {words.map((word, index) => (
-        <motion.span
-          key={`${index}:${word}`}
-          aria-hidden="true"
-          className="inline-block"
-          initial={
-            reduce
-              ? { opacity: 1, filter: 'blur(0px)', y: 0 }
-              : { opacity: 0, filter: 'blur(12px)', y: 14 }
-          }
-          animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
-          transition={
-            reduce
-              ? undefined
-              : { duration: 0.6, delay: delay + index * stagger, ease: 'easeOut' }
-          }
-        >
-          {word}
-          {index < words.length - 1 ? ' ' : ''}
-        </motion.span>
+        <Fragment key={`${index}:${word}`}>
+          <motion.span
+            className="inline-block"
+            initial={
+              reduce
+                ? { opacity: 1, filter: 'blur(0px)', y: 0 }
+                : { opacity: 0, filter: 'blur(12px)', y: 14 }
+            }
+            animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
+            transition={
+              reduce
+                ? undefined
+                : { duration: 0.6, delay: delay + index * stagger, ease: 'easeOut' }
+            }
+          >
+            {word}
+          </motion.span>
+          {index < words.length - 1 ? ' ' : null}
+        </Fragment>
       ))}
     </span>
   );
@@ -332,7 +332,7 @@ export function ScrollProgress({ className }: ScrollProgressProps) {
     <motion.div
       aria-hidden="true"
       className={cn(
-        'fixed top-0 left-0 right-0 z-50 h-[2px] origin-left bg-primary',
+        'pointer-events-none fixed top-0 left-0 right-0 z-50 h-[2px] origin-left bg-signal',
         className,
       )}
       style={{ scaleX }}
@@ -431,11 +431,10 @@ export function RevealLines({
   const reduce = useReducedMotion() ?? false;
 
   return (
-    <span className={cn('block', className)} aria-label={lines.join(' ')}>
+    <span className={cn('block', className)}>
       {lines.map((line, li) => (
         <span
           key={li}
-          aria-hidden="true"
           className={cn('block overflow-hidden pb-[0.06em] -mb-[0.06em]', lineClassName)}
         >
           {line.split(' ').map((word, wi, words) => (
