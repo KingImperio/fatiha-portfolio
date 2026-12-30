@@ -27,7 +27,20 @@ The CV itself is copied to `public/fatiha-abdurrazzaq-cv.pdf` for the CV links.
 ## Scripts
 ```bash
 npm install
-npm run dev      # local dev server
-npm run build    # production build in dist/
+npm run dev      # local dev server (http://localhost:5173/fatiha-portfolio/)
+npm run build    # production build in dist/ (GitHub Pages subpath)
 npm run preview  # preview production build
 ```
+
+## Deployment
+
+- **Primary — Netlify:** https://fatiha-abdurrazzaq.netlify.app/
+  `netlify.toml` sets `VITE_BASE=/` so the build serves from the domain root.
+  ```bash
+  netlify deploy --build --prod
+  ```
+  Netlify builds run with `VITE_BASE=/`; local builds default to the GitHub Pages subpath.
+- **Mirror — GitHub Pages:** https://kingimperio.github.io/fatiha-portfolio/
+  Built with the default `VITE_BASE` (`/fatiha-portfolio/`) and pushed to the `gh-pages` branch.
+- `index.html` canonical/Open Graph URLs and `public/sitemap.xml` point to the Netlify domain.
+- `public/_redirects` sends unknown paths back to `index.html`; `netlify.toml` adds long-lived caching for hashed assets and basic security headers.
