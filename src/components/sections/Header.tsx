@@ -49,7 +49,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-sm">
       <div className="mx-auto flex h-16 w-full max-w-[1400px] items-center justify-between px-5 sm:px-8 lg:px-12">
-        <a href="#top" className="flex items-center gap-3" aria-label="Fatiha Abdurrazzaq, back to top">
+        <a href="#top" className="flex items-center gap-3 py-2" aria-label="Fatiha Abdurrazzaq, back to top">
           <span className="relative grid size-7 place-items-center overflow-hidden bg-foreground font-mono text-[11px] font-medium text-background">
             FA
             <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-zest" />
@@ -90,14 +90,14 @@ export function SiteHeader() {
             href={profile.cv}
             target="_blank"
             rel="noreferrer"
-            className="label inline-flex h-9 items-center gap-1.5 border border-foreground/25 px-3 text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
+            className="label inline-flex h-10 items-center gap-1.5 border border-foreground/25 px-3.5 text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
           >
             CV
             <ArrowUpRight className="size-3" aria-hidden="true" />
           </a>
           <button
             type="button"
-            className="grid size-9 place-items-center md:hidden"
+            className="grid size-10 place-items-center md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? 'Close menu' : 'Open menu'}
