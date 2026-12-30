@@ -7,7 +7,6 @@ import { Experience } from '@/components/sections/Experience'
 import { Expertise } from '@/components/sections/Expertise'
 import { Credentials } from '@/components/sections/Credentials'
 import { Contact } from '@/components/sections/Contact'
-import { SiteFooter } from '@/components/sections/Footer'
 
 export default function App() {
   return (
@@ -29,7 +28,6 @@ export default function App() {
           <Credentials />
           <Contact />
         </main>
-        <SiteFooter />
       </div>
     </MotionConfig>
   )

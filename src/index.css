@@ -21,6 +21,7 @@
   --color-ring: var(--ring);
   --color-ink: var(--ink);
   --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
   --color-signal: var(--signal);
   --color-zest: var(--zest);
   --color-on-signal: var(--on-signal);
@@ -38,6 +39,7 @@
 
   /* Paper world (default) */
   --paper: #f1f0eb;
+  --paper-deep: #e8e6df;
   --ink: #12140f;
   --background: #f1f0eb;
   --foreground: #12140f;
@@ -65,25 +67,25 @@
 
 /* Inverted world — apply to dark panels */
 .inverted {
-  --background: #12140f;
+  --background: #0f110d;
   --foreground: #eeece5;
-  --card: #1b1e17;
+  --card: #171a14;
   --card-foreground: #eeece5;
-  --popover: #1b1e17;
+  --popover: #171a14;
   --popover-foreground: #eeece5;
   --primary: #eeece5;
-  --primary-foreground: #12140f;
-  --secondary: #22261d;
+  --primary-foreground: #0f110d;
+  --secondary: #20241c;
   --secondary-foreground: #eeece5;
-  --muted: #22261d;
-  --muted-foreground: #a3a197;
-  --accent: #262b20;
+  --muted: #20241c;
+  --muted-foreground: #adaba1;
+  --accent: #252a20;
   --accent-foreground: #eeece5;
-  --border: #2f3329;
-  --input: #2f3329;
-  --ring: #ff6a2b;
-  --signal: #ff6a2b;
-  --on-signal: #12140f;
+  --border: #363a30;
+  --input: #363a30;
+  --ring: #ff7a1a;
+  --signal: #ff7a1a;
+  --on-signal: #0f110d;
   --zest: #ff7a1a;
 }
 
@@ -143,24 +145,39 @@
 /* Herringbone-free subtle drafting grid for paper details */
 .paper-grain {
   background-image:
-    linear-gradient(to right, rgba(18, 20, 15, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(18, 20, 15, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(18, 20, 15, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 20, 15, 0.04) 1px, transparent 1px);
   background-size: 32px 32px;
+}
+
+/* Slightly stronger drafting grid for the night-shift sections */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(238, 236, 229, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(238, 236, 229, 0.045) 1px, transparent 1px),
+    linear-gradient(to right, rgba(238, 236, 229, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(238, 236, 229, 0.025) 1px, transparent 1px);
+  background-size:
+    160px 160px,
+    160px 160px,
+    32px 32px,
+    32px 32px;
 }
 
 /* ---------- Motion (ReactBits-style, restrained) ---------- */
 
-@keyframes rise-in {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes ndt-flow {
+  to { stroke-dashoffset: -100; }
 }
-@keyframes marquee-scroll {
+@keyframes ndt-scan {
   from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  to { transform: translateX(96px); }
 }
 
-.animate-rise { animation: rise-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.animate-marquee { animation: marquee-scroll 38s linear infinite; }
+@media (prefers-reduced-motion: no-preference) {
+  .ndt-flow { animation: ndt-flow 3.2s linear infinite; }
+  .ndt-scan { animation: ndt-scan 3.2s ease-in-out infinite alternate; }
+}
 
 .underline-link {
   background-image: linear-gradient(currentColor, currentColor);

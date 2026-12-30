@@ -6,17 +6,14 @@
 
 export const profile = {
   name: 'Fatiha Abdurrazzaq',
-  fullName: 'Fatiha Abdurrazzaq (Agbalaya)',
-  role: 'Civil Engineer · QC & Weld Inspection',
-  focus: 'Structural Steel · Oil & Gas · EPC/EPCIM',
+  altName: 'Fatiha Agbalaya',
+  role: 'Civil Engineering Graduate · QC & Weld Inspection',
   location: 'Ikorodu, Lagos State, Nigeria',
   phone: '+234 704 916 2138',
   email: 'fatihaabdrazzaq@gmail.com',
   cv: `${import.meta.env.BASE_URL}fatiha-abdurrazzaq-cv.pdf`,
   summary:
-    'Civil Engineering graduate with hands-on experience in site supervision, construction project execution, and quality/weld inspection on structural steel works, including compliance verification against engineering drawings, WPS, AWS D1.1, and ASME standards. Comfortable working within EPC/EPCIM-style project environments involving fabrication, inspection and documentation. Seeking an entry-level engineering role in a structured, mentorship-driven, oil & gas-focused environment.',
-  shortSummary:
-    'Civil Engineering graduate specialising in site supervision, structural steel quality and weld inspection.',
+    'Civil Engineering graduate with hands-on experience in site supervision, construction project execution and quality/weld inspection on structural steel works, including compliance verification against engineering drawings, WPS, AWS D1.1 and ASME standards. Comfortable working within EPC/EPCIM-style project environments involving fabrication, inspection and documentation. Seeking an entry-level engineering role in a structured, mentorship-driven, oil & gas-focused environment.',
 };
 
 export const competencyGroups = [
@@ -59,7 +56,7 @@ export const competencies = [
     code: 'C-05',
     group: 'docs',
     title: 'Project & QC Documentation',
-    detail: 'Load-out documents, inspection records and material usage tracking.',
+    detail: 'Load-out documents, QC documentation and material usage tracking.',
     tags: ['QC Documentation', 'Load-out'],
   },
   {
@@ -72,9 +69,9 @@ export const competencies = [
   {
     code: 'C-07',
     group: 'docs',
-    title: 'Office & Digital Tools',
+    title: 'MS Office & Reporting',
     detail: 'Documentation and reporting with the Microsoft Office suite.',
-    tags: ['MS Office'],
+    tags: ['MS Office', 'Reporting'],
   },
 ];
 
@@ -86,7 +83,7 @@ export const experience = [
     type: 'Quality & Weld Inspection',
     bullets: [
       'Performed daily dimensional inspections and visual testing on structural steel components to ensure compliance with AWS D1.1 and ASME standards.',
-      'Verified fit-up and joint preparation against engineering drawings and confirmed welders execute welds in accordance with Weld Procedure Specifications (WPS).',
+      'Verified fit-up and joint preparation against engineering drawings and confirmed welders execute welds in accordance with the Weld Procedure Specification (WPS).',
       'Assisted Lead Inspectors in conducting Non-Destructive Tests (NDT), including Magnetic Particle Inspection (MPI) and Ultrasonic Testing (UT).',
       'Prepared load-out documents to aid delivery of structural components without mix-up.',
     ],
@@ -98,7 +95,7 @@ export const experience = [
     period: 'Oct 2024 – Jan 2025',
     type: 'Construction Site Supervision',
     bullets: [
-      'Supervised construction projects to ensure compliance with timelines, budgets, and quality standards.',
+      'Supervised construction projects to ensure compliance with timelines, budgets and quality standards.',
       'Interpreted architectural and engineering drawings to guide project execution.',
       'Oversaw site operations, ensuring adherence to safety protocols and project specifications.',
       'Maintained detailed financial records and managed budgets for individual construction projects.',
@@ -124,7 +121,7 @@ export const experience = [
     type: 'Additional Experience',
     bullets: [
       'Served as the first point of contact for customers, ensuring a positive and seamless experience across all touchpoints.',
-      'Addressed customer inquiries, issues, and complaints professionally and promptly via phone, email, WhatsApp chat, or in-person.',
+      'Addressed customer inquiries, issues and complaints professionally and promptly via phone, email, WhatsApp chat, or in-person.',
     ],
     tags: ['Customer Service', 'Communication'],
   },
@@ -147,6 +144,7 @@ export const education = [
 
 export const certifications = [
   {
+    code: 'WC',
     title: 'Level 1 Programme – Well Control Fundamentals',
     issuer: 'International Well Control Forum (IWCF)',
     year: '2026',
@@ -155,6 +153,7 @@ export const certifications = [
     tags: ['Well Lifecycle', 'Barrier Management', 'Pressure Control'],
   },
   {
+    code: 'CRM',
     title: 'Well Operations Crew Resource Management (WOCRM)',
     issuer: 'International Well Control Forum (IWCF)',
     year: '2026',
@@ -164,42 +163,42 @@ export const certifications = [
   },
 ];
 
-export type InspectionIcon = 'drawing' | 'measure' | 'weld' | 'ndt' | 'records';
-
-export const inspectionSequence: {
+export interface InspectionStep {
   code: string;
   title: string;
   detail: string;
-  icon: InspectionIcon;
-}[] = [
+  meta: string;
+}
+
+export const inspectionSequence: InspectionStep[] = [
   {
     code: 'S-01',
     title: 'Drawing check',
     detail: 'Verify dimensions, fit-up and joint preparation against engineering drawings.',
-    icon: 'drawing',
+    meta: 'Drawing · fit-up · witness',
   },
   {
     code: 'S-02',
     title: 'Visual & dimensional',
     detail: 'Daily dimensional inspection and visual testing of structural steel components.',
-    icon: 'measure',
+    meta: 'VT · dimensional · weld profile',
   },
   {
     code: 'S-03',
     title: 'WPS compliance',
     detail: 'Confirm welders execute welds in accordance with the Weld Procedure Specification.',
-    icon: 'weld',
+    meta: 'WPS · variables · verification',
   },
   {
     code: 'S-04',
     title: 'NDT support',
     detail: 'Assist Lead Inspectors with Magnetic Particle and Ultrasonic Testing.',
-    icon: 'ndt',
+    meta: 'UT · MPI · technique schematic',
   },
   {
     code: 'S-05',
     title: 'Load-out records',
     detail: 'Prepare load-out documents so components are delivered without mix-up.',
-    icon: 'records',
+    meta: 'Marking · checklist · dispatch',
   },
 ];
