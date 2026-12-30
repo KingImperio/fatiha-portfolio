@@ -30,15 +30,15 @@ export function Hero() {
         </div>
 
         {/* Name + positioning + field drawing */}
-        <div className="flex flex-1 flex-col justify-center py-10 md:py-12">
+        <div className="flex flex-1 flex-col justify-center py-8 md:py-9">
           <h1
             id="hero-name"
-            className="font-display font-extrabold uppercase leading-[0.86] tracking-[-0.045em] text-[clamp(2.5rem,11.2vw,11rem)] [font-stretch:94%]"
+            className="font-display font-extrabold uppercase leading-[0.86] tracking-[-0.045em] text-[clamp(2.1rem,11.2vw,11rem)] [font-stretch:94%]"
           >
             <RevealLines lines={['Fatiha', 'Abdurrazzaq']} delay={0.05} />
           </h1>
 
-          <div className="mt-10 grid gap-x-8 gap-y-10 md:mt-12 md:grid-cols-12 md:items-end">
+          <div className="mt-8 grid gap-x-8 gap-y-10 md:mt-9 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
               <p className="font-display text-[clamp(1.3rem,2.5vw,2.2rem)] font-semibold uppercase leading-[1.08] tracking-[-0.025em]">
                 Civil engineer <span className="text-muted-foreground">/</span> QC &amp; weld inspection
@@ -55,12 +55,16 @@ export function Hero() {
                     Read the profile
                     <ArrowDownRight className="size-3.5 text-signal" aria-hidden="true" />
                   </a>
+                  <span className="label inline-flex items-center gap-2 text-signal">
+                    <span aria-hidden="true" className="size-1.5 rounded-full bg-zest" />
+                    Open to entry-level roles
+                  </span>
                   <span className="label text-muted-foreground">Also known as Fatiha Agbalaya</span>
                 </div>
               </Reveal>
             </div>
 
-            <Reveal className="w-full md:col-span-5 md:ml-auto md:max-w-[470px]" delay={0.35}>
+            <Reveal className="w-full md:col-span-5 md:ml-auto md:max-w-[440px]" delay={0.35}>
               <SteelConnectionDetail />
             </Reveal>
           </div>

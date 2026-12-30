@@ -21,7 +21,7 @@ export default function App() {
         </a>
         <ScrollProgress />
         <SiteHeader />
-        <main id="main">
+        <main id="main" tabIndex={-1} className="outline-none">
           <Hero />
           <Profile />
           <Experience />

@@ -433,31 +433,31 @@ export function RevealLines({
   return (
     <span className={cn('block', className)}>
       {lines.map((line, li) => (
-        <span
-          key={li}
-          className={cn('block overflow-hidden pb-[0.06em] -mb-[0.06em]', lineClassName)}
-        >
-          {line.split(' ').map((word, wi, words) => (
-            <Fragment key={wi}>
-              <span className="inline-block will-change-transform">
-                <motion.span
-                  className="inline-block"
-                  initial={reduce ? undefined : { y: '110%' }}
-                  whileInView={reduce ? undefined : { y: '0%' }}
-                  viewport={{ once: true, amount: 0.4 }}
-                  transition={{
-                    duration: 0.8,
-                    ease: 'easeOut',
-                    delay: delay + li * stagger + wi * 0.035,
-                  }}
-                >
-                  {word}
-                </motion.span>
-              </span>
-              {wi < words.length - 1 ? ' ' : null}
-            </Fragment>
-          ))}
-        </span>
+        <Fragment key={li}>
+          <span className={cn('block overflow-hidden pb-[0.06em] -mb-[0.06em]', lineClassName)}>
+            {line.split(' ').map((word, wi, words) => (
+              <Fragment key={wi}>
+                <span className="inline-block will-change-transform">
+                  <motion.span
+                    className="inline-block"
+                    initial={reduce ? undefined : { y: '110%' }}
+                    whileInView={reduce ? undefined : { y: '0%' }}
+                    viewport={{ once: true, amount: 0.4 }}
+                    transition={{
+                      duration: 0.8,
+                      ease: 'easeOut',
+                      delay: delay + li * stagger + wi * 0.035,
+                    }}
+                  >
+                    {word}
+                  </motion.span>
+                </span>
+                {wi < words.length - 1 ? ' ' : null}
+              </Fragment>
+            ))}
+          </span>
+          {li < lines.length - 1 ? ' ' : null}
+        </Fragment>
       ))}
     </span>
   );

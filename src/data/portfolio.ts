@@ -10,21 +10,13 @@ export const profile = {
   role: 'Civil Engineer · QC & Weld Inspection',
   focus: 'Structural Steel · Oil & Gas · EPC/EPCIM',
   location: 'Ikorodu, Lagos State, Nigeria',
-  address: '8, Saka Sonoiki Street, Hilltop Estate, Radio, Ikorodu, Lagos State',
   phone: '+234 704 916 2138',
-  phoneDisplay: '07049162138',
   email: 'fatihaabdrazzaq@gmail.com',
   cv: `${import.meta.env.BASE_URL}fatiha-abdurrazzaq-cv.pdf`,
   summary:
     'Civil Engineering graduate with hands-on experience in site supervision, construction project execution, and quality/weld inspection on structural steel works, including compliance verification against engineering drawings, WPS, AWS D1.1, and ASME standards. Comfortable working within EPC/EPCIM-style project environments involving fabrication, inspection and documentation. Seeking an entry-level engineering role in a structured, mentorship-driven, oil & gas-focused environment.',
   shortSummary:
     'Civil Engineering graduate specialising in site supervision, structural steel quality and weld inspection.',
-  stats: [
-    { value: '03', label: 'Field & site roles' },
-    { value: 'AWS D1.1', label: 'Weld standard' },
-    { value: 'ASME', label: 'Code compliance' },
-    { value: 'IWCF', label: 'Well control trained' },
-  ],
 };
 
 export const competencyGroups = [
@@ -90,7 +82,7 @@ export const experience = [
   {
     role: 'QC Inspector',
     company: 'Dorman Long Engineering Limited',
-    period: 'November 2025 – July 2026',
+    period: 'Nov 2025 – Jul 2026',
     type: 'Quality & Weld Inspection',
     bullets: [
       'Performed daily dimensional inspections and visual testing on structural steel components to ensure compliance with AWS D1.1 and ASME standards.',
@@ -103,7 +95,7 @@ export const experience = [
   {
     role: 'Site Engineer',
     company: 'Volia Nigeria Limited',
-    period: 'October 2024 – January 2025',
+    period: 'Oct 2024 – Jan 2025',
     type: 'Construction Site Supervision',
     bullets: [
       'Supervised construction projects to ensure compliance with timelines, budgets, and quality standards.',
@@ -117,7 +109,7 @@ export const experience = [
   {
     role: 'Site Engineer (SIWES)',
     company: 'Afstruct International Limited',
-    period: 'June 2023 – November 2023',
+    period: 'Jun 2023 – Nov 2023',
     type: 'Industrial Training',
     bullets: [
       'Communicated site engineer instructions to on-site workers to ensure project alignment and efficiency.',
@@ -128,7 +120,7 @@ export const experience = [
   {
     role: 'Customer Experience Personnel',
     company: 'Fintrage Nigeria Limited',
-    period: 'January 2025 – August 2025',
+    period: 'Jan 2025 – Aug 2025',
     type: 'Additional Experience',
     bullets: [
       'Served as the first point of contact for customers, ensuring a positive and seamless experience across all touchpoints.',
@@ -171,8 +163,6 @@ export const certifications = [
     tags: ['CRM', 'Risk Communication', 'Leadership'],
   },
 ];
-
-export const standards = ['AWS D1.1', 'ASME', 'WPS', 'MPI', 'UT', 'IWCF', 'EPC / EPCIM', 'MS Office'];
 
 export type InspectionIcon = 'drawing' | 'measure' | 'weld' | 'ndt' | 'records';
 
