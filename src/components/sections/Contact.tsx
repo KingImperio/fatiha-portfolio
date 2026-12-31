@@ -135,17 +135,26 @@ export function Contact() {
                   aria-hidden="true"
                 />
               </a>
+              <p className="mt-4">
+                <a
+                  href={tel}
+                  className="label inline-flex items-center gap-2 text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+                >
+                  <Phone className="size-3.5 text-signal" aria-hidden="true" />
+                  Call {profile.phone}
+                </a>
+              </p>
             </Reveal>
 
             <Reveal delay={0.15}>
               <div className="no-print mt-8 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3">
-                <Button variant="signal" size="lg" asChild className="h-12 md:h-14">
+                <Button variant="signal" size="lg" asChild className="h-12 px-3 sm:px-6 md:h-14">
                   <a href={mailto}>
                     Send email
                     <ArrowRight aria-hidden="true" />
                   </a>
                 </Button>
-                <Button variant="outline" size="lg" asChild className="h-12 md:h-14">
+                <Button variant="outline" size="lg" asChild className="h-12 px-3 sm:px-6 md:h-14">
                   <a href={profile.cv} download="Fatiha-Abdurrazzaq-CV.pdf">
                     Download CV
                     <ArrowUpRight aria-hidden="true" />
@@ -155,7 +164,7 @@ export function Contact() {
                   variant="outline"
                   size="lg"
                   asChild
-                  className="h-12 border-foreground/20 md:h-14"
+                  className="h-12 border-foreground/20 px-3 sm:px-6 md:h-14"
                 >
                   <a href={profile.vcard} download="Fatiha-Abdurrazzaq.vcf">
                     <ContactIcon aria-hidden="true" />
@@ -166,21 +175,10 @@ export function Contact() {
                   variant="outline"
                   size="lg"
                   onClick={copyEmail}
-                  className="h-12 border-foreground/20 md:h-14"
+                  className="h-12 border-foreground/20 px-3 sm:px-6 md:h-14"
                 >
                   {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
                   {copied ? 'Copied' : 'Copy email'}
-                </Button>
-                <Button
-                  variant="outline"
-                  size="lg"
-                  asChild
-                  className="col-span-2 h-12 border-foreground/20 sm:col-span-1 md:h-14"
-                >
-                  <a href={tel}>
-                    <Phone aria-hidden="true" />
-                    Call
-                  </a>
                 </Button>
                 <span role="status" aria-live="polite" className="sr-only">
                   {copied ? 'Email address copied to clipboard' : ''}
@@ -369,7 +367,7 @@ export function Contact() {
         </Reveal>
 
         {/* Footer title block */}
-        <footer role="contentinfo" className="mt-16 md:mt-24">
+        <footer className="mt-16 md:mt-24">
           <div className="grid grid-cols-2 border-t border-foreground/15 lg:grid-cols-4">
             <div className="py-5 pr-4">
               <p className="label text-muted-foreground">© 2026 Fatiha Abdurrazzaq</p>
@@ -380,7 +378,11 @@ export function Contact() {
               </p>
             </div>
             <div className="border-t border-foreground/15 py-5 pr-4 lg:border-l lg:border-t-0 lg:pl-4">
-              <p className="label tabular-nums text-muted-foreground">Sheet 06 / 06 · Rev 2026.1</p>
+              <p className="label tabular-nums text-muted-foreground">
+                <span className="block sm:inline">Sheet 06/06</span>
+                <span className="hidden sm:inline"> · </span>
+                <span className="block sm:inline">Rev 2026.1</span>
+              </p>
             </div>
             <div className="no-print border-l border-t border-foreground/15 py-5 pl-4 lg:border-t-0">
               <a
