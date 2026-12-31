@@ -30,7 +30,7 @@ export function SheetHeader({
             <span className="tabular-nums text-muted-foreground">
               Sht {index}/{total}
             </span>
-            <span aria-hidden="true" className="mx-2 text-muted-foreground/50">
+            <span aria-hidden="true" className="mx-2 text-muted-foreground">
               /
             </span>
             <span>{title}</span>
@@ -38,7 +38,7 @@ export function SheetHeader({
         </div>
         <p className="label text-muted-foreground sm:col-span-5">{descriptor}</p>
         <p className="label hidden text-right text-muted-foreground sm:col-span-3 sm:block">
-          Rev 2026 · Field dossier
+          Rev 2026.1 · Field dossier
         </p>
       </div>
     </div>

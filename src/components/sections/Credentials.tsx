@@ -103,10 +103,9 @@ export function Credentials() {
 
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute bottom-2 right-4 select-none font-display text-[clamp(4rem,7vw,5.75rem)] font-extrabold uppercase leading-none tracking-[-0.05em] text-foreground/[0.055] [font-stretch:115%]"
-                  >
-                    IWCF
-                  </span>
+                    data-ghost="IWCF"
+                    className="sheet-ghost pointer-events-none absolute bottom-2 right-4 select-none font-display text-[clamp(4rem,7vw,5.75rem)] font-extrabold uppercase leading-none tracking-[-0.05em] text-foreground/[0.055] [font-stretch:115%]"
+                  />
                 </article>
               ))}
             </div>

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { NdtMethods } from '@/components/art/NdtMethods'
 import {
@@ -41,10 +42,36 @@ function StepPanel({ code }: { code: string }) {
  * load-out. The step list drives one technical viewer; S-04 (NDT) is the
  * default because it carries the richest plate.
  */
+const DEFAULT_STEP = 'S-04'
+const codes = new Set(inspectionSequence.map((step) => step.code))
+
 export function InspectionRoute({ className }: { className?: string }) {
+  const [value, setValue] = useState(DEFAULT_STEP)
+
+  // Deep link support: /?tab=S-01#experience opens that inspection plate.
+  // Applied after mount so prerendered and first client renders match.
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get('tab')
+    if (!requested || !codes.has(requested)) return
+    const timer = window.setTimeout(() => setValue(requested), 0)
+    return () => window.clearTimeout(timer)
+  }, [])
+
+  function handleValueChange(next: string) {
+    setValue(next)
+    const url = new URL(window.location.href)
+    if (next === DEFAULT_STEP) {
+      url.searchParams.delete('tab')
+    } else {
+      url.searchParams.set('tab', next)
+    }
+    window.history.replaceState(null, '', url)
+  }
+
   return (
     <Tabs
-      defaultValue="S-04"
+      value={value}
+      onValueChange={handleValueChange}
       className={cn('grid gap-6 lg:grid-cols-12 lg:gap-8', className)}
     >
       <TabsList
@@ -61,7 +88,7 @@ export function InspectionRoute({ className }: { className?: string }) {
               aria-hidden="true"
               className="absolute inset-y-0 left-0 w-[2px] bg-signal opacity-0 transition-opacity group-data-[state=active]:opacity-100"
             />
-            <span className="label pt-0.5 tabular-nums text-foreground/45 group-data-[state=active]:text-signal">
+            <span className="label pt-0.5 tabular-nums text-foreground/60 group-data-[state=active]:text-signal">
               {step.code}
             </span>
             <span className="block">
@@ -86,7 +113,7 @@ export function InspectionRoute({ className }: { className?: string }) {
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-foreground/15 px-4 py-3 sm:px-5">
               <p className="label text-foreground">
                 <span className="text-signal">{step.code}</span>
-                <span aria-hidden="true" className="mx-2 text-foreground/30">
+                <span aria-hidden="true" className="mx-2 text-muted-foreground">
                   /
                 </span>
                 {step.title}

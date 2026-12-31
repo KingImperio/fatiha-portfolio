@@ -12,6 +12,7 @@ export const profile = {
   phone: '+234 704 916 2138',
   email: 'fatihaabdrazzaq@gmail.com',
   cv: `${import.meta.env.BASE_URL}fatiha-abdurrazzaq-cv.pdf`,
+  vcard: `${import.meta.env.BASE_URL}fatiha-abdurrazzaq.vcf`,
   summary:
     'Civil Engineering graduate with hands-on experience in site supervision, construction project execution and quality/weld inspection on structural steel works, including compliance verification against engineering drawings, WPS, AWS D1.1 and ASME standards. Comfortable working within EPC/EPCIM-style project environments involving fabrication, inspection and documentation. Seeking an entry-level engineering role in a structured, mentorship-driven, oil & gas-focused environment.',
 };

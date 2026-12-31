@@ -1,5 +1,14 @@
-import { useState } from 'react'
-import { ArrowRight, ArrowUp, ArrowUpRight, Check, Copy, Phone } from 'lucide-react'
+import { useState, type FormEvent } from 'react'
+import {
+  ArrowRight,
+  ArrowUp,
+  ArrowUpRight,
+  Check,
+  Contact as ContactIcon,
+  Copy,
+  Phone,
+  Send,
+} from 'lucide-react'
 import { Reveal, RevealLines } from '@/components/reactbits'
 import { Button } from '@/components/ui/button'
 import { SheetHeader } from '@/components/SheetHeader'
@@ -18,16 +27,79 @@ const enquiryRows = [
   { label: 'Status', value: 'Open to entry-level roles', accent: true },
 ]
 
+const inputClass =
+  'w-full border border-foreground/25 bg-background px-3 py-3 text-[15px] leading-snug text-foreground placeholder:text-muted-foreground/70 transition-colors focus:border-signal'
+
+type FormStatus = 'idle' | 'sending' | 'sent' | 'error'
+
 export function Contact() {
   const [copied, setCopied] = useState(false)
+  const [status, setStatus] = useState<FormStatus>('idle')
+  const [fallbackMailto, setFallbackMailto] = useState(mailto)
 
   async function copyEmail() {
+    let ok = false
     try {
       await navigator.clipboard.writeText(profile.email)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2200)
+      ok = true
     } catch {
-      // Clipboard blocked — the mailto link beside it still works.
+      // Older browsers / blocked clipboard: fall back to a temporary selection.
+      const area = document.createElement('textarea')
+      area.value = profile.email
+      area.setAttribute('readonly', '')
+      area.style.position = 'fixed'
+      area.style.opacity = '0'
+      document.body.appendChild(area)
+      area.select()
+      try {
+        ok = document.execCommand('copy')
+      } catch {
+        ok = false
+      }
+      document.body.removeChild(area)
+    }
+    // Clipboard blocked entirely — the mailto link beside it still works.
+    if (!ok) return
+    setCopied(true)
+    window.setTimeout(() => setCopied(false), 2200)
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = event.currentTarget
+    const data = new FormData(form)
+    const name = String(data.get('name') ?? '').trim()
+    const email = String(data.get('email') ?? '').trim()
+    const message = String(data.get('message') ?? '').trim()
+
+    // Honeypot: pretend success for bots without sending anything.
+    if (String(data.get('bot-field') ?? '') !== '') {
+      setStatus('sent')
+      return
+    }
+
+    const fallbackBody = `Name: ${name}\nEmail: ${email}\n\n${message}`
+    setFallbackMailto(
+      `mailto:${profile.email}?subject=${encodeURIComponent(`Engineering enquiry from ${name || 'the portfolio'}`)}&body=${encodeURIComponent(fallbackBody)}`,
+    )
+
+    setStatus('sending')
+    try {
+      const payload = new URLSearchParams()
+      payload.set('form-name', 'enquiry')
+      payload.set('name', name)
+      payload.set('email', email)
+      payload.set('message', message)
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: payload.toString(),
+      })
+      if (!response.ok) throw new Error(`Enquiry endpoint returned ${response.status}`)
+      form.reset()
+      setStatus('sent')
+    } catch {
+      setStatus('error')
     }
   }
 
@@ -66,7 +138,7 @@ export function Contact() {
             </Reveal>
 
             <Reveal delay={0.15}>
-              <div className="mt-8 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3">
+              <div className="no-print mt-8 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3">
                 <Button variant="signal" size="lg" asChild className="h-12 md:h-14">
                   <a href={mailto}>
                     Send email
@@ -82,13 +154,29 @@ export function Contact() {
                 <Button
                   variant="outline"
                   size="lg"
+                  asChild
+                  className="h-12 border-foreground/20 md:h-14"
+                >
+                  <a href={profile.vcard} download="Fatiha-Abdurrazzaq.vcf">
+                    <ContactIcon aria-hidden="true" />
+                    Save contact
+                  </a>
+                </Button>
+                <Button
+                  variant="outline"
+                  size="lg"
                   onClick={copyEmail}
                   className="h-12 border-foreground/20 md:h-14"
                 >
                   {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
                   {copied ? 'Copied' : 'Copy email'}
                 </Button>
-                <Button variant="outline" size="lg" asChild className="h-12 border-foreground/20 md:h-14">
+                <Button
+                  variant="outline"
+                  size="lg"
+                  asChild
+                  className="col-span-2 h-12 border-foreground/20 sm:col-span-1 md:h-14"
+                >
                   <a href={tel}>
                     <Phone aria-hidden="true" />
                     Call
@@ -139,6 +227,147 @@ export function Contact() {
           </Reveal>
         </div>
 
+        {/* Enquiry form (Netlify Forms; mailto fallback on mirrors/static hosts) */}
+        <Reveal className="no-print mt-14 md:mt-20" delay={0.05}>
+          <div
+            id="enquiry"
+            className="grid scroll-mt-24 gap-8 border border-foreground/20 bg-card p-5 sm:p-8 lg:grid-cols-12 lg:gap-10"
+          >
+            <div className="lg:col-span-4">
+              <p className="label text-signal">RFI-01 / Enquiry form</p>
+              <h3 className="mt-3 font-display text-[clamp(1.7rem,2.4vw,2.15rem)] font-semibold uppercase leading-[0.98] tracking-[-0.03em]">
+                Send a short brief.
+              </h3>
+              <p className="mt-4 max-w-[36ch] text-[14.5px] leading-relaxed text-muted-foreground">
+                A role, a project question or a request for the CV — it lands straight in the
+                inbox. Prefer email? Write to{' '}
+                <a href={mailto} className="underline underline-offset-4 hover:text-foreground">
+                  {profile.email}
+                </a>
+                .
+              </p>
+            </div>
+
+            <div className="lg:col-span-8">
+              {status === 'sent' ? (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="flex h-full flex-col items-start justify-center border border-foreground/15 bg-background p-6 sm:p-8"
+                >
+                  <span className="grid size-10 place-items-center border border-signal text-signal">
+                    <Check className="size-5" aria-hidden="true" />
+                  </span>
+                  <p className="mt-5 font-display text-[1.6rem] font-semibold uppercase leading-none tracking-[-0.02em]">
+                    Enquiry received.
+                  </p>
+                  <p className="mt-3 max-w-[42ch] text-[14.5px] leading-relaxed text-muted-foreground">
+                    Thank you — Fatiha will reply to the email address you provided.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setStatus('idle')}
+                    className="label mt-6 inline-flex items-center gap-2 border-b border-foreground/40 pb-1 text-foreground transition-colors hover:border-signal hover:text-signal"
+                  >
+                    Send another enquiry
+                  </button>
+                </div>
+              ) : (
+                <form
+                  name="enquiry"
+                  method="POST"
+                  data-netlify="true"
+                  netlify-honeypot="bot-field"
+                  onSubmit={handleSubmit}
+                  className="grid gap-5"
+                >
+                  <input type="hidden" name="form-name" value="enquiry" />
+                  <p className="hidden" aria-hidden="true">
+                    <label>
+                      Do not fill this out if you are human: <input name="bot-field" tabIndex={-1} autoComplete="off" />
+                    </label>
+                  </p>
+
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <label className="grid gap-2">
+                      <span className="label text-muted-foreground">Name</span>
+                      <input
+                        type="text"
+                        name="name"
+                        required
+                        autoComplete="name"
+                        placeholder="Your name"
+                        className={inputClass}
+                      />
+                    </label>
+                    <label className="grid gap-2">
+                      <span className="label text-muted-foreground">Email</span>
+                      <input
+                        type="email"
+                        name="email"
+                        required
+                        autoComplete="email"
+                        placeholder="you@company.com"
+                        className={inputClass}
+                      />
+                    </label>
+                  </div>
+
+                  <label className="grid gap-2">
+                    <span className="label text-muted-foreground">Message</span>
+                    <textarea
+                      name="message"
+                      required
+                      rows={4}
+                      placeholder="Role, company, location and timing — or a question about the work."
+                      className={`${inputClass} resize-y`}
+                    />
+                  </label>
+
+                  {status === 'error' && (
+                    <p
+                      role="alert"
+                      className="border-l-2 border-signal bg-background px-4 py-3 text-[14px] leading-relaxed text-foreground"
+                    >
+                      The form couldn’t send from this browser.{' '}
+                      <a
+                        href={fallbackMailto}
+                        className="font-medium text-signal underline underline-offset-4"
+                      >
+                        Open a pre-filled email instead
+                      </a>{' '}
+                      or write to{' '}
+                      <a
+                        href={mailto}
+                        className="font-medium text-signal underline underline-offset-4"
+                      >
+                        {profile.email}
+                      </a>
+                      .
+                    </p>
+                  )}
+
+                  <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+                    <Button
+                      type="submit"
+                      variant="signal"
+                      size="lg"
+                      disabled={status === 'sending'}
+                      className="h-12 md:h-14"
+                    >
+                      {status === 'sending' ? 'Sending…' : 'Send enquiry'}
+                      <Send aria-hidden="true" />
+                    </Button>
+                    <p className="label text-muted-foreground">
+                      Straight to Fatiha’s inbox
+                    </p>
+                  </div>
+                </form>
+              )}
+            </div>
+          </div>
+        </Reveal>
+
         {/* Footer title block */}
         <footer role="contentinfo" className="mt-16 md:mt-24">
           <div className="grid grid-cols-2 border-t border-foreground/15 lg:grid-cols-4">
@@ -151,9 +380,9 @@ export function Contact() {
               </p>
             </div>
             <div className="border-t border-foreground/15 py-5 pr-4 lg:border-l lg:border-t-0 lg:pl-4">
-              <p className="label tabular-nums text-muted-foreground">Sheet 06 / 06 · Rev 2026</p>
+              <p className="label tabular-nums text-muted-foreground">Sheet 06 / 06 · Rev 2026.1</p>
             </div>
-            <div className="border-l border-t border-foreground/15 py-5 pl-4 lg:border-t-0">
+            <div className="no-print border-l border-t border-foreground/15 py-5 pl-4 lg:border-t-0">
               <a
                 href="#top"
                 className="label inline-flex items-center gap-2 text-foreground transition-colors hover:text-signal"

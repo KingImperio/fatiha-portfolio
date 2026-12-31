@@ -44,6 +44,7 @@ export function ScrollProgress({ className }: ScrollProgressProps) {
   });
   return (
     <motion.div
+      id="scroll-progress"
       aria-hidden="true"
       className={cn(
         'pointer-events-none fixed top-0 left-0 right-0 z-50 h-[2px] origin-left bg-signal',
@@ -68,6 +69,7 @@ export function Reveal({
 
   return (
     <motion.div
+      data-reveal
       className={className}
       initial={reduce ? { opacity: 1, y: 0 } : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -118,6 +120,7 @@ export function RevealLines({
             {/* The in-view trigger sits on the untransformed line wrapper so the
                 translated words inside the clip can never fail to be observed. */}
             <motion.span
+              data-reveal
               className="block"
               initial={reduce ? false : 'hidden'}
               whileInView={reduce ? undefined : 'visible'}

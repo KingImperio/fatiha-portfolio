@@ -29,9 +29,9 @@
   --radius-md: 3px;
   --radius-lg: 4px;
   --radius-xl: 6px;
-  --font-sans: "Archivo", system-ui, sans-serif;
+  --font-sans: "Archivo Variable", "Archivo", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --font-display: "Archivo", system-ui, sans-serif;
+  --font-display: "Archivo Variable", "Archivo", system-ui, sans-serif;
 }
 
 :root {
@@ -58,8 +58,8 @@
   --destructive: #b42318;
   --border: #cdcbc1;
   --input: #cdcbc1;
-  --ring: #c2410c;
-  --signal: #c2410c;
+  --ring: #b23a0a;
+  --signal: #b23a0a;
   --on-signal: #ffffff;
   /* brighter Fanta-orange used only for graphics and small accents */
   --zest: #f26a0a;
@@ -132,6 +132,10 @@
 }
 
 /* thin vertical ruler ticks used as page furniture */
+.sheet-ghost::after {
+  content: attr(data-ghost);
+}
+
 .ruler-ticks {
   background-image: repeating-linear-gradient(
     to bottom,
@@ -197,5 +201,70 @@
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- Print (field dossier as a clean PDF) ---------- */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 11mm;
+  }
+
+  html,
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    background: #f1f0eb !important;
+  }
+
+  .no-print,
+  header,
+  #scroll-progress,
+  [role="status"] {
+    display: none !important;
+  }
+
+  /* Every reveal must be visible when printed, even below the fold. */
+  [data-reveal],
+  [data-reveal] * {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  main section {
+    min-height: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  #profile,
+  #experience,
+  #expertise,
+  #credentials,
+  #contact {
+    break-before: page;
+  }
+
+  figure,
+  svg,
+  table,
+  .print-avoid-break {
+    break-inside: avoid;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .underline-link {
+    background: none !important;
   }
 }

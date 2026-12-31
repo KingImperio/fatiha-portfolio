@@ -125,7 +125,7 @@ export function DrawingCheckPlate({ className }: PlateProps) {
         <text
           x="302"
           y="215"
-          fill="var(--zest)"
+          fill="var(--signal)"
           fontFamily={mono}
           fontSize="15"
           fontWeight="500"
@@ -316,7 +316,7 @@ export function WpsCheckPlate({ className }: PlateProps) {
 
           {/* Leaders */}
           <polyline points="272,146 186,216 40,216" fill="none" stroke="currentColor" strokeWidth="0.9" opacity="0.7" />
-          <text x="40" y="208" fill="var(--zest)" fontFamily={mono} fontSize="15" fontWeight="500" letterSpacing="0.7">
+          <text x="40" y="208" fill="var(--signal)" fontFamily={mono} fontSize="15" fontWeight="500" letterSpacing="0.7">
             ROOT PASS
           </text>
           <polyline points="312,122 386,56 520,56" fill="none" stroke="currentColor" strokeWidth="0.9" opacity="0.7" />
