@@ -28,7 +28,7 @@ const enquiryRows = [
 ]
 
 const inputClass =
-  'w-full border border-foreground/25 bg-background px-3 py-3 text-[15px] leading-snug text-foreground placeholder:text-muted-foreground/70 transition-colors focus:border-signal'
+  'w-full border border-foreground/25 bg-background px-3 py-3 text-[15px] leading-snug text-foreground placeholder:text-muted-foreground transition-colors focus:border-signal'
 
 type FormStatus = 'idle' | 'sending' | 'sent' | 'error'
 
@@ -247,6 +247,9 @@ export function Contact() {
             </div>
 
             <div className="lg:col-span-8">
+              {/* Netlify registers the form from the hidden static declaration in index.html.
+                  Keep this form free of data-netlify/netlify-honeypot: Netlify strips those
+                  attributes from served HTML, which would cause a hydration mismatch. */}
               {status === 'sent' ? (
                 <div
                   role="status"
@@ -274,8 +277,6 @@ export function Contact() {
                 <form
                   name="enquiry"
                   method="POST"
-                  data-netlify="true"
-                  netlify-honeypot="bot-field"
                   onSubmit={handleSubmit}
                   className="grid gap-5"
                 >

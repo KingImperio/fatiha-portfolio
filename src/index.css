@@ -202,6 +202,28 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+  /* Reveal content must never depend on motion for reduced-motion users. */
+  [data-reveal],
+  [data-reveal] * {
+    opacity: 1 !important;
+  }
+  [data-reveal],
+  [data-reveal] .will-change-transform {
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
+
+/* Light paper plates rendered inside the inverted Experience section keep
+   light-world ink and signal values so text stays legible on paper. */
+.paper-plate {
+  --foreground: #12140f;
+  --muted-foreground: #5f5e56;
+  --signal: #b23a0a;
+  --on-signal: #ffffff;
+  --ring: #b23a0a;
+  --zest: #f26a0a;
+  --border: #cdcbc1;
 }
 
 /* ---------- Print (field dossier as a clean PDF) ---------- */

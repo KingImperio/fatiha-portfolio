@@ -88,14 +88,14 @@ export function InspectionRoute({ className }: { className?: string }) {
               aria-hidden="true"
               className="absolute inset-y-0 left-0 w-[2px] bg-signal opacity-0 transition-opacity group-data-[state=active]:opacity-100"
             />
-            <span className="label pt-0.5 tabular-nums text-foreground/60 group-data-[state=active]:text-signal">
+            <span className="label pt-0.5 tabular-nums text-foreground/70 group-data-[state=active]:text-signal">
               {step.code}
             </span>
             <span className="block">
               <span className="block font-display text-[15.5px] font-semibold leading-tight tracking-[-0.01em] text-foreground/80 group-data-[state=active]:text-foreground">
                 {step.title}
               </span>
-              <span className="mt-1.5 block text-[13.5px] leading-relaxed text-foreground/55">
+              <span className="mt-1.5 block text-[13.5px] leading-relaxed text-foreground/70">
                 {step.detail}
               </span>
             </span>

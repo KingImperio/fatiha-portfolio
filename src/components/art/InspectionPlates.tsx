@@ -33,7 +33,7 @@ export function DrawingCheckPlate({ className }: PlateProps) {
   const arrowId = `${uid}-arrow`
 
   return (
-    <div className={cn('paper-grain bg-paper p-5 text-ink sm:p-7', className)}>
+    <div className={cn('paper-plate paper-grain bg-paper p-5 text-ink sm:p-7', className)}>
       <svg
         viewBox="0 0 560 236"
         role="img"
@@ -170,7 +170,7 @@ export function WeldProfilePlate({ className }: PlateProps) {
   const arrowId = `${uid}-arrow`
 
   return (
-    <div className={cn('paper-grain bg-paper p-5 text-ink sm:p-7', className)}>
+    <div className={cn('paper-plate paper-grain bg-paper p-5 text-ink sm:p-7', className)}>
       <svg
         viewBox="0 0 560 244"
         role="img"
@@ -278,7 +278,7 @@ export function WpsCheckPlate({ className }: PlateProps) {
   const hatchId = `${uid}-hatch`
 
   return (
-    <div className={cn('paper-grain bg-paper p-5 text-ink sm:p-7', className)}>
+    <div className={cn('paper-plate paper-grain bg-paper p-5 text-ink sm:p-7', className)}>
       <div className="grid items-center gap-7 md:grid-cols-[1.05fr_1fr] md:gap-8">
         <svg
           viewBox="0 0 560 250"
@@ -365,7 +365,7 @@ const loadOutChecks = [
 
 export function LoadOutPlate({ className }: PlateProps) {
   return (
-    <div className={cn('paper-grain bg-paper p-5 text-ink sm:p-7', className)}>
+    <div className={cn('paper-plate paper-grain bg-paper p-5 text-ink sm:p-7', className)}>
       <div className="grid items-center gap-7 md:grid-cols-[0.9fr_1fr] md:gap-8">
         <svg
           viewBox="0 0 320 250"

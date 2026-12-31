@@ -238,27 +238,36 @@ try {
 
     if (profile.label === 'desktop') {
       // Inspection route tabs update the viewer and the deep-link query param.
-      await page.locator('#experience').scrollIntoViewIfNeeded()
-      const defaultTab = page.locator('[role="tab"][data-state="active"]')
+      // Scope to #experience: the Expertise section has its own Tabs with an active tab.
+      const inspection = page.locator('#experience')
+      await inspection.scrollIntoViewIfNeeded()
+      const defaultTab = inspection.locator('[role="tab"][data-state="active"]')
       if ((await defaultTab.count()) !== 1) fail('inspection route: expected one active tab by default')
-      const defaultCode = await defaultTab.first().getAttribute('data-value').catch(() => null)
       const activeText = (await defaultTab.first().textContent())?.trim() ?? ''
       if (!activeText.startsWith('S-04')) fail(`inspection route: default tab should be S-04, got "${activeText.slice(0, 20)}"`)
-      void defaultCode
 
       for (const code of ['S-01', 'S-02', 'S-03', 'S-04', 'S-05']) {
-        await page.locator(`[role="tab"]`, { hasText: code }).first().click()
+        const trigger = inspection.locator('[role="tab"]', { hasText: code }).first()
+        await trigger.scrollIntoViewIfNeeded()
+        await trigger.click()
         await page.waitForTimeout(120)
-        const panel = page.locator('[role="tabpanel"]:visible')
+        const panel = inspection.locator('[role="tabpanel"]:visible')
         const panelText = (await panel.textContent()) ?? ''
         if (!panelText.includes(code)) fail(`inspection route: panel for ${code} did not become active`)
+        // Each tab mounts different SVG/plate content — scan it while visible.
+        await runAxe(page, `desktop-tab-${code}`)
       }
-      await page.locator('[role="tab"]', { hasText: 'S-01' }).first().click()
+      await inspection.locator('[role="tab"]', { hasText: 'S-01' }).first().click()
       if (!page.url().includes('tab=S-01')) fail(`inspection route: URL not updated with ?tab=S-01 (${page.url()})`)
 
       // Deep link opens the requested plate after hydration.
       await page.goto(`${BASE}?tab=S-02#experience`, { waitUntil: 'networkidle' })
-      await page.waitForFunction(() => document.querySelector('[role="tab"][data-state="active"]')?.textContent?.includes('S-02'))
+      await page.waitForFunction(() => {
+        const root = document.querySelector('#experience')
+        return root
+          ?.querySelector('[role="tab"][data-state="active"]')
+          ?.textContent?.includes('S-02')
+      })
       console.log('  ok    inspection route: tabs + deep link (?tab=S-02)')
 
       // Testimonials aside, check the enquiry form exposes required fields.

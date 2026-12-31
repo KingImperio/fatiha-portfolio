@@ -71,10 +71,10 @@ export function Reveal({
     <motion.div
       data-reveal
       className={className}
-      initial={reduce ? { opacity: 1, y: 0 } : { opacity: 0, y }}
+      initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.65, delay, ease: 'easeOut' }}
+      transition={reduce ? { duration: 0 } : { duration: 0.65, delay, ease: 'easeOut' }}
     >
       {children}
     </motion.div>
@@ -110,8 +110,6 @@ export function RevealLines({
   delay = 0,
   stagger = 0.07,
 }: RevealLinesProps) {
-  const reduce = useReducedMotion() ?? false;
-
   return (
     <span className={cn('block', className)}>
       {lines.map((line, li) => (
@@ -122,8 +120,8 @@ export function RevealLines({
             <motion.span
               data-reveal
               className="block"
-              initial={reduce ? false : 'hidden'}
-              whileInView={reduce ? undefined : 'visible'}
+              initial="hidden"
+              whileInView="visible"
               viewport={{ once: true, amount: 0.25 }}
               variants={lineVariants}
               custom={{ delay: delay + li * stagger, stagger: 0.035 }}
@@ -132,7 +130,7 @@ export function RevealLines({
                 <Fragment key={wi}>
                   <motion.span
                     className="inline-block will-change-transform"
-                    variants={reduce ? undefined : wordVariants}
+                    variants={wordVariants}
                   >
                     {word}
                   </motion.span>
